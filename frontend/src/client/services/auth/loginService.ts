@@ -1,5 +1,6 @@
 import { AxiosError } from "axios";
 import axiosClient from "../../axiosClient";
+import Cookies from 'js-cookie';
 
 export interface signInInterface {
   accountname: string;
@@ -7,11 +8,15 @@ export interface signInInterface {
 }
 
 export const signInService = async (body: signInInterface) => {
+  const jwt = Cookies.get("jwt");
   try {
-    const res = await axiosClient.post("/login", {
-      accountname: body.accountname,
-      password: body.password,
-    });
+    const res = await axiosClient.post(
+      "/login",
+      {
+        accountname: body.accountname,
+        password: body.password,
+      }
+    );
     const result = {
       data: res.data,
       status: res.status,
