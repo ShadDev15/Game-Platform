@@ -13,7 +13,7 @@ export const updateEquipmentService = async (body: updateEquipmentInterface) => 
     const res = await axiosClient.post(
       "/hero/equipment/update",
       {
-        characterId: "6446d4ba7c601f92b1673302",
+        characterId: localStorage.getItem("hero"),
         itemId: "6448488ae6abfd9b53f513e9",
         itemType: body.itemType,
       },
