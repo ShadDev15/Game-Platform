@@ -1,5 +1,4 @@
 import { Container } from "@pixi/react";
-import { getInventoryPosition } from "../../../hero/helpers/getEquipmentPosition";
 import Item from "../Item";
 import { shopHeroInventorySlots } from "../../../hero/helpers/slots";
 
@@ -21,6 +20,7 @@ function HeroItems({ inventory, setCurrentItem }: any) {
               itemData={item}
               itemPosition={getInventoryPosition(item.slotIndex)}
               setCurrentItem={setCurrentItem}
+              action={"SELL"}
             />
           );
       })}
