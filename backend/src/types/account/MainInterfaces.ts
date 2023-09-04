@@ -67,16 +67,29 @@ export interface ICharacter extends mongoose.Document {
     }
   ];
   inventory: [itemWithSlotIndex];
-  heroValues: {
+  generalValues: {
     gold: number;
-    health: number;
-    currentHealth: number;
-    currentMana: number;
-    mana: number;
-    armor: number;
-    damage: number;
+    basicHealth: number;
+    basicMana: number;
+    basicDamage: number;
+    basicArmor: number;
   };
-  heroValuesWithItems?: any;
+  updatedValues: {
+    maxHealth: number;
+    health: number;
+    maxMana: number;
+    mana: number;
+    damage: number;
+    armor: number;
+    statistics: {
+      strength: number;
+      dexterity: number;
+      condition: number;
+      intelligence: number;
+      wisdom: number;
+      charisma: number;
+    };
+  };
   extras: {
     availableHeals: number;
     healRenewDate: string | null;
