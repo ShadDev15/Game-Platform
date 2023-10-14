@@ -6,7 +6,7 @@ export const changeRealmService = async (realm: string) => {
   const jwt = Cookies.get("jwt");
   try {
     const res = await axiosClient.post(
-      "/realm",
+      "/realm/change",
       {
         characterId: localStorage.getItem("hero"),
         realm: realm,
