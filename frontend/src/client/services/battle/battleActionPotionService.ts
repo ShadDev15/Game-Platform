@@ -2,13 +2,14 @@ import { AxiosError } from "axios";
 import axiosClient from "../../axiosClient";
 import Cookies from "js-cookie";
 
-export const battleActionPotionService = async () => {
+export const battleActionPotionService = async (battleType: "QUEST" | "DUNGEON") => {
   const jwt = Cookies.get("jwt");
   try {
     const res = await axiosClient.post(
       "/battle/action/potion",
       {
         characterId: localStorage.getItem("hero"),
+        battleType: battleType,
       },
       {
         headers: {
