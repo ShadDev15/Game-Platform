@@ -3,6 +3,7 @@ import { TextStyle } from "pixi.js";
 import goldIcon from "../../../../assets/images/icons/gui/gold-icon.png";
 import ActionButton from "./components/ActionButton";
 import { IItem } from "../../../../interfaces/MainInterface";
+import { useCallback } from "react";
 
 interface IItemPreview {
   position: [number, number];
@@ -17,18 +18,15 @@ function capitalizeFirstLetter(string: string) {
 }
 
 const Box = ({ width, height }: any) => {
-  return (
-    <Graphics
-      x={0}
-      y={0}
-      draw={(g) => {
-        g.lineStyle(2, 0x656565);
-        g.beginFill(0x2c2c2c, 0.3);
-        g.drawRect(0, 0, width, height);
-        g.endFill();
-      }}
-    />
-  );
+  const boxFrame = useCallback((g: any) => {
+    g.clear();
+    g.lineStyle(2, 0x656565);
+    g.beginFill(0x2c2c2c, 0.3);
+    g.drawRect(0, 0, width, height);
+    g.endFill();
+  }, []);
+
+  return <Graphics x={0} y={0} draw={boxFrame} />;
 };
 
 function ItemPreview({
@@ -205,19 +203,17 @@ function ItemPreview({
 
   const ItemPrice = () => {
     if (value === undefined) return null;
+
+    const priceGraphics = useCallback((g: any) => {
+      g.clear();
+      g.lineStyle(1, 0x656565);
+      g.lineTo(boxWidth - 40, 0);
+      g.endFill();
+    }, []);
+
     return (
       <Container position={[20, 0]}>
-        <Graphics
-          x={0}
-          y={330}
-          draw={(g) => {
-            g.clear();
-            g.lineStyle(1, 0x656565);
-            g.lineTo(boxWidth - 40, 0);
-            g.endFill();
-          }}
-          interactive={true}
-        />
+        <Graphics x={0} y={330} draw={priceGraphics} interactive={true} />
         <Sprite
           image={goldIcon}
           width={40}
